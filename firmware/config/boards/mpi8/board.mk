@@ -38,6 +38,8 @@ DDEFS += -DKNOCK_SPECTROGRAM=TRUE
 # No SD card, no EGT chip on this board
 DDEFS += -DEFI_MAX_31855=FALSE
 DDEFS += -DEFI_FILE_LOGGING=FALSE
+# no FatFs (USE_FATFS=no in meta-info), so no settings storage on SD either
+DDEFS += -DEFI_STORAGE_SD=FALSE
 
 # USB: one plain CDC port only.
 # Composite device (mass storage + CDC) does not open on Windows with the ST VCP driver.
