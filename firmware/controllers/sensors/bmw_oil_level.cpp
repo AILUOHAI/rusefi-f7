@@ -62,12 +62,14 @@ void BmwOilLevelSensor::resetDecoder() {
 	m_hasFall = false;
 	m_hasTempRise = false;
 	m_lastLowMs = 0;
+	m_hasDiag = false;
 	m_diagError = false;
 	m_status = BmwOilLevelStatus::NoSignal;
 }
 
 BmwOilLevelStatus BmwOilLevelSensor::getStatus() const {
-	if (!get().Valid) {
+	// status comes from the DIAG pulse, it does not need a decoded level
+	if (!m_hasDiag || getTimeNowNt() - m_lastDiagNt > MS2NT(BMW_OIL_TIMEOUT_MS)) {
 		return BmwOilLevelStatus::NoSignal;
 	}
 	return m_status;
@@ -163,6 +165,9 @@ void BmwOilLevelSensor::onTempPulse(efitick_t nowNt, float highMs) {
 }
 
 void BmwOilLevelSensor::onDiagPulse(efitick_t nowNt, float highMs) {
+	m_lastDiagNt = nowNt;
+	m_hasDiag = true;
+
 	// LOW before DIAG must have the same length as DIAG
 	float diff = highMs - m_lastLowMs;
 	if (diff < 0) {

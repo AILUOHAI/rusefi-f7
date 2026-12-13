@@ -78,6 +78,10 @@ private:
 	bool m_hasFall = false;
 	bool m_hasTempRise = false;
 
+	// any DIAG pulse (OK, low oil or garbage) seen at m_lastDiagNt
+	efitick_t m_lastDiagNt = 0;
+	bool m_hasDiag = false;
+
 	// width of the LOW phase right before the current HIGH pulse
 	float m_lastLowMs = 0;
 
