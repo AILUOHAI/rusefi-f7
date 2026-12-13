@@ -1,0 +1,2 @@
+bit mpi8DumbCoils,"Dumb coils 12V (MC33810 + IGBT)","Smart coils 5V (TC4427)";MPI-8 coil type. Smart coils: J4 pins 5-12, 5V logic signal, no diagnostics. Dumb coils: J4 pins 26-33, IGBT driven by MC33810 with open load and short diagnostics. Power cycle after change.
+bit mpi8ManualCoilPins,"Manual","Automatic from coil type";Automatic: ignition outputs 1-8 are assigned from coil type at every start. Manual: Ignition Outputs are used as configured.

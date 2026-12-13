@@ -96,7 +96,8 @@ struct Tle9201 {
 	int idx;
 	int detectedRev = 0;
 	uint8_t savedDiag = 0;
-	char name[10];
+	bool lastSpiOk = false;
+	char name[12];
 };
 
 static Tle9201 chips[BOARD_TLE9201_COUNT];
@@ -233,16 +234,20 @@ static bool isInitialized = false;
 				continue;
       }
 
-			uint8_t diag, rev;
+			uint8_t diag = 0, rev = 0;
 			// get diagnosis and revision bytes
 			if (!chip->get_diag_and_rev(&diag, &rev)) {
+				chip->lastSpiOk = false;
 				if (!wasSpiFailure) {
 					efiPrintf("%s ERROR: SPI failure!", chip->name);
 					wasSpiFailure = true;
 				}
-			} else {
-				wasSpiFailure = false;
+				// do not process garbage
+				continue;
 			}
+			wasSpiFailure = false;
+			// all ones or all zeros means nobody answered on the bus
+			chip->lastSpiOk = (rev != 0xFF) && (rev != 0x00);
 
 			chip->process_diag_and_rev(diag, rev);
 		}
@@ -307,12 +312,28 @@ int tle9201_add(unsigned int index, const tle9201_config *cfg) {
 	return 0;
 }
 
+bool tle9201_getState(unsigned int index, tle9201_state_s *out) {
+	if (index >= BOARD_TLE9201_COUNT || out == nullptr) {
+		return false;
+	}
+	const auto& chip = chips[index];
+	out->configured = chip.cfg != nullptr;
+	out->spiOk = chip.lastSpiOk;
+	out->diag = chip.savedDiag;
+	out->rev = (uint8_t)chip.detectedRev;
+	return true;
+}
+
 #else /* BOARD_TLE9201_COUNT > 0 */
 
 int tle9201_add(unsigned int index, const tle9201_config *cfg) {
 	(void)index; (void)cfg;
 
 	return -1;
+}
+
+bool tle9201_getState(unsigned int, tle9201_state_s *) {
+	return false;
 }
 
 #endif /* BOARD_TLE9201_COUNT */

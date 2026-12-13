@@ -373,6 +373,11 @@
 #define EFI_USB_SERIAL TRUE
 #endif
 
+// TRUE: USB is a single plain CDC port (no mass storage, no composite descriptor)
+#ifndef EFI_USB_SINGLE_CDC
+#define EFI_USB_SINGLE_CDC FALSE
+#endif
+
 #define EFI_CONSOLE_USB_DEVICE SDU1
 
 #if defined(EFI_HAS_EXT_SDRAM)

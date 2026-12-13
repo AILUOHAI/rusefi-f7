@@ -73,6 +73,13 @@ struct Tle9104 : public GpioChip {
 
 	const tle9104_config* cfg;
 	tle9104_drv_state drv_state;
+
+	void fillState(tle9104_chip_state_s *out) const {
+		out->state = (uint8_t)drv_state;
+		out->spiErrors = (uint16_t)(spi_parity_err_cnt + spi_address_err_cnt);
+		out->porCount = (uint16_t)por_cnt;
+		out->faultCount = (uint16_t)fault_cnt;
+	}
 private:
 	int spi_validate(uint16_t rx);
 	int spi_rw_array(const uint16_t *tx, uint16_t *rx, int n);
@@ -307,10 +314,11 @@ static THD_FUNCTION(tle9104_driver_thread, p) {
 	chRegSetThreadName(DRIVER_NAME);
 
 	while(1) {
-  	if (!gatekeeper.haveVoltage()) {
-  	  chThdSleepMilliseconds(300);
-      return;
-    }
+		if (!gatekeeper.haveVoltage()) {
+			chThdSleepMilliseconds(300);
+			// keep the thread alive: returning from here would stop diagnostics until reboot
+			continue;
+		}
 
 		msg = chSemWaitTimeout(&tle9104_wake, TIME_MS2I(TLE9104_POLL_INTERVAL_MS));
 
@@ -574,10 +582,22 @@ void initAll9104(const tle9104_config *configs) {
 	}
 }
 
+bool tle9104_getChipState(int index, tle9104_chip_state_s *out) {
+	if (index < 0 || index >= BOARD_TLE9104_COUNT || out == nullptr) {
+		return false;
+	}
+	chips[index].fillState(out);
+	return true;
+}
+
 #else // BOARD_TLE9104_COUNT > 0
 
 int tle9104_add(Gpio, int, const tle9104_config*) {
 	return -222;
+}
+
+bool tle9104_getChipState(int, tle9104_chip_state_s *) {
+	return false;
 }
 
 #endif // BOARD_TLE9104_COUNT

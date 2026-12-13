@@ -7,9 +7,8 @@ name: Set Date
 # https://help.github.com/en/actions/reference/events-that-trigger-workflows#triggering-new-workflows-using-a-personal-access-token
 #  "When you use the repository's GITHUB_TOKEN to perform tasks on behalf of the GitHub Actions app,
 #  events triggered by the GITHUB_TOKEN will not create a new workflow run."
+# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
 
 jobs:

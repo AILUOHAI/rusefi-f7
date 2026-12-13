@@ -35,3 +35,14 @@ struct tle9201_config {
 };
 
 int tle9201_add(unsigned int index, const struct tle9201_config *cfg);
+
+// Diagnostic state of one H-bridge, for live data
+struct tle9201_state_s {
+	bool configured;
+	bool spiOk;			// last SPI exchange returned a valid revision
+	uint8_t diag;		// raw DIA register, 0xF in low nibble = no failure
+	uint8_t rev;		// raw REV register
+};
+
+// returns false if there is no such chip
+bool tle9201_getState(unsigned int index, tle9201_state_s *out);

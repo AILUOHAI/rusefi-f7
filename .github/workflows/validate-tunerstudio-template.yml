@@ -1,14 +1,8 @@
 name: Validate TunerStudio INI
 
+# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
 on:
-  push:
-    branches: [ master ]
-    paths:
-      - 'firmware/tunerstudio/**'
-  pull_request:
-    branches: [ master ]
-    paths:
-      - 'firmware/tunerstudio/**'
+  workflow_dispatch:
 
 jobs:
   validate:

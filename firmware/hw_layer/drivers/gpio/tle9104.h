@@ -25,6 +25,18 @@ struct tle9104_config {
 void initAll9104(const tle9104_config *configs);
 int tle9104_add(Gpio base, int index, const tle9104_config* cfg);
 
+// Chip level state for diagnostics/live data
+struct tle9104_chip_state_s {
+	// 0 - not configured, 1 - waiting for init (no answer yet), 2 - ready, 3 - failed
+	uint8_t state;
+	uint16_t spiErrors;		// parity and address errors
+	uint16_t porCount;		// power-on resets seen since boot
+	uint16_t faultCount;	// replies with global fault flag
+};
+
+// returns false if there is no such chip
+bool tle9104_getChipState(int index, tle9104_chip_state_s *out);
+
 // This example config worked on the bench!
 // tle9104_config tle9104_cfg = {
 // 	.spi_bus = NULL,

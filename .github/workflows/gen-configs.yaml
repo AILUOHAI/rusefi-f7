@@ -1,10 +1,8 @@
 name: Configs & Live Docs
 
+# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
 
 jobs:
   generate:

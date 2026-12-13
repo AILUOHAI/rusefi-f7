@@ -1107,7 +1107,7 @@ include_file controllers/algo/accel_enrichment.engineConfiguration.txt
 
 	output_pin_e[TCU_SOLENOID_COUNT iterate] tcu_solenoid;
 
-	custom dc_function_e 1 bits, U08, @OFFSET@, [0:2], "None", "Throttle 1", "Throttle 2", "Idle Valve", "Wastegate"
+	custom dc_function_e 1 bits, U08, @OFFSET@, [0:2], "None", "Throttle 1", "Throttle 2", "Idle Valve", "Wastegate", "Wastegate 2"
 	dc_function_e[ETB_COUNT iterate] etbFunctions
 
 	spi_device_e drv8860spiDevice;
@@ -1922,6 +1922,11 @@ include_file controllers/engine_cycle/rotational_idle.txt
 end_struct
 
     rotational_idle_s rotationalIdleController;
+
+	! second electronic wastegate, see DC_Wastegate2
+	float wastegate2PositionOpenedVoltage;Voltage when the second wastegate is fully open;"v", 1, 0, 0, 10, 2
+	float wastegate2PositionClosedVoltage;Voltage when the second wastegate is closed;"v", 1, 0, 0, 10, 2
+	adc_channel_e wastegate2PositionSensor;Position sensor of the second electronic wastegate (H-bridge function "Wastegate 2")
 
 ! historically 'unusedOftenChangesDuringFirmwareUpdate' was here - now that's just an anchor reminding where to insert new fields
 

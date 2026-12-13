@@ -534,6 +534,8 @@ case DC_Throttle2:
   return "DC_Throttle2";
 case DC_Wastegate:
   return "DC_Wastegate";
+case DC_Wastegate2:
+  return "DC_Wastegate2";
   }
  return NULL;
 }

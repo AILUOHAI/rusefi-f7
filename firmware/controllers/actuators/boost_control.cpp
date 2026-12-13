@@ -353,7 +353,7 @@ void initBoostCtrl() {
 	bool hasAnyEtbWastegate = false;
 
 	for (size_t i = 0; i < efi::size(engineConfiguration->etbFunctions); i++) {
-		hasAnyEtbWastegate |= engineConfiguration->etbFunctions[i] == DC_Wastegate;
+		hasAnyEtbWastegate |= isDcWastegateFunction(engineConfiguration->etbFunctions[i]);
 	}
 
 	// If we have neither a boost PWM pin nor ETB wastegate, nothing more to do

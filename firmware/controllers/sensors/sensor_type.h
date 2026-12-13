@@ -168,6 +168,10 @@ enum class SensorType : unsigned char {
 
 	// Let's always have all auxiliary sensors at the end - please add specific sensors above auxiliary
 
+	// second electronic wastegate position (twin turbo, see DC_Wastegate2)
+	// kept at the very end so that existing sensor indexes do not move
+	WastegatePosition2,
+
 	// Leave me at the end!
 	PlaceholderLast,
 };

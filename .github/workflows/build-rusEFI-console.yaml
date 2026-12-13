@@ -1,8 +1,7 @@
 name: rusEFI console
 
+# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 jobs:

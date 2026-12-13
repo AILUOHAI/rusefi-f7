@@ -38,6 +38,11 @@ void unregisterEtbPins();
 void setProteusHitachiEtbDefaults();
 
 void etbAutocal(dc_function_e function, bool reportToTs = true);
+
+// true for any H-bridge function driving an electronic wastegate actuator
+inline bool isDcWastegateFunction(dc_function_e function) {
+	return function == DC_Wastegate || function == DC_Wastegate2;
+}
 void etbBenchTestStart(size_t throttleIndex);
 EtbStatus etbGetState(size_t throttleIndex);
 

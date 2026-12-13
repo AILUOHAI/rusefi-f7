@@ -201,6 +201,8 @@ static ProxySensor ppsFilterSensor(SensorType::AcceleratorPedal);
 
 // These sensors are TPS-like, so handle them in here too
 static FuncSensPair wastegate(1, SensorType::WastegatePosition);
+// second electronic wastegate, see DC_Wastegate2
+static FuncSensPair wastegate2(1, SensorType::WastegatePosition2);
 static FuncSensPair idlePos(PACK_MULT_VOLTAGE, SensorType::IdlePosition);
 
 void initTps() {
@@ -262,6 +264,7 @@ void initTps() {
 
 		// TPS-like stuff that isn't actually a TPS
 		wastegate.init({ engineConfiguration->wastegatePositionSensor, engineConfiguration->wastegatePositionClosedVoltage, engineConfiguration->wastegatePositionOpenedVoltage, minTpsPps, maxTpsPps });
+		wastegate2.init({ engineConfiguration->wastegate2PositionSensor, engineConfiguration->wastegate2PositionClosedVoltage, engineConfiguration->wastegate2PositionOpenedVoltage, minTpsPps, maxTpsPps });
 		idlePos.init({ engineConfiguration->idlePositionChannel, (float)engineConfiguration->idlePositionMin, (float)engineConfiguration->idlePositionMax, minTpsPps, maxTpsPps });
 	}
 
@@ -288,5 +291,6 @@ void deinitTps() {
 #endif
 
 	wastegate.deinit();
+	wastegate2.deinit();
 	idlePos.deinit();
 }

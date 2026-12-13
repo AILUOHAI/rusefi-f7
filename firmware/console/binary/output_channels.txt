@@ -459,4 +459,13 @@ float mapFast
   uint16_t transitionEventsCounter
 
   uint8_t[MAX_CYLINDER_COUNT iterate] mapPerCylinder;;"kPa", 1, 0, 0, 0, 0
+
+  ! board level output driver diagnostics (MPI-8: TLE9104 low side and TLE9201 H-bridges)
+  ! lowSideDiagnostic uses the same codes as injectorDiagnostic, see outputDiagErrorList
+  uint8_t[8 iterate] lowSideDiagnostic;Low side output diagnostic;"", 1, 0, 0, 255, 0
+  ! hBridgeDiagnostic: 0 not used, 1 ok, 2 open load, 3 short to GND, 4 short to battery, 5 over current, 6 over temperature, 7 disabled, 8 no SPI answer, 9 under voltage
+  uint8_t[3 iterate] hBridgeDiagnostic;H-bridge diagnostic;"", 1, 0, 0, 255, 0
+  uint8_t[3 iterate] hBridgeDiagRaw;H-bridge raw DIA register;"", 1, 0, 0, 255, 0
+  ! lowSideChipState: 0 not configured, 1 waiting for init, 2 ready, 3 failed
+  uint8_t[2 iterate] lowSideChipState;Low side driver chip state;"", 1, 0, 0, 255, 0
 end_struct

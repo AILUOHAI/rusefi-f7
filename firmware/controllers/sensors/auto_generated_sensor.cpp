@@ -191,6 +191,8 @@ case SensorType::VehicleSpeed:
   return "VehicleSpeed";
 case SensorType::WastegatePosition:
   return "WastegatePosition";
+case SensorType::WastegatePosition2:
+  return "WastegatePosition2";
 case SensorType::WheelSlipRatio:
   return "WheelSlipRatio";
   }

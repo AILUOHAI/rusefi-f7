@@ -90,6 +90,7 @@ static SensorType functionToPositionSensor(dc_function_e func) {
 		case DC_Throttle2: return SensorType::Tps2;
 		case DC_IdleValve: return SensorType::IdlePosition;
 		case DC_Wastegate: return SensorType::WastegatePosition;
+		case DC_Wastegate2: return SensorType::WastegatePosition2;
 		default: return SensorType::Invalid;
 	}
 }
@@ -100,6 +101,7 @@ static SensorType functionToTpsSensor(dc_function_e func) {
 		case DC_Throttle2: return SensorType::Tps2;
 		case DC_IdleValve: return SensorType::IdlePosition;
 		case DC_Wastegate: return SensorType::WastegatePosition;
+		case DC_Wastegate2: return SensorType::WastegatePosition2;
 		default: return SensorType::Invalid;
 	}
 }
@@ -110,6 +112,7 @@ static SensorType functionToTpsSensorPrimary(dc_function_e func) {
 		case DC_Throttle2: return SensorType::Tps2Primary;
 		case DC_IdleValve: return SensorType::IdlePosition;
 		case DC_Wastegate: return SensorType::WastegatePosition;
+		case DC_Wastegate2: return SensorType::WastegatePosition2;
 		default: return SensorType::Invalid;
 	}
 }
@@ -267,6 +270,8 @@ expected<percent_t> EtbController::getSetpoint() {
 		case DC_IdleValve:
 			return getSetpointIdleValve();
 		case DC_Wastegate:
+		case DC_Wastegate2:
+			// both wastegates follow the same boost control output
 			return getSetpointWastegate();
 		default:
 			return unexpected;
@@ -411,7 +416,8 @@ expected<percent_t> EtbController::getOpenLoop(percent_t target) {
 			etbFeedForward = interpolate2d(target, config->etbBiasBins, config->etbBiasValues);
 			break;
 		}
-		case DC_Wastegate: {
+		case DC_Wastegate:
+		case DC_Wastegate2: {
 			etbFeedForward = interpolate2d(target, config->dcWastegateBiasBins, config->dcWastegateBiasValues);
 			break;
 		}
@@ -726,8 +732,16 @@ void EtbController::checkJam(percent_t setpoint, percent_t observation) {
 // real implementation (we mock for some unit tests)
 EtbImpl<EtbController1> etb1;
 EtbImpl<EtbController2> etb2(throttle2TrimTable);
+#if ETB_COUNT > 2
+// third H-bridge (for example MPI-8: second electronic wastegate)
+EtbImpl<EtbController1> etb3;
+#endif
 
-static EtbController* etbControllers[] = { &etb1, &etb2 };
+static EtbController* etbControllers[] = { &etb1, &etb2
+#if ETB_COUNT > 2
+	, &etb3
+#endif
+};
 static_assert(ETB_COUNT == sizeof(etbControllers) / sizeof(EtbController*));
 
 void blinkEtbErrorCodes(bool blinkPhase) {
@@ -897,7 +911,9 @@ void unregisterEtbPins() {
 
 static pid_s* getPidForDcFunction(dc_function_e function) {
 	switch (function) {
-		case DC_Wastegate: return &engineConfiguration->etbWastegatePid;
+		case DC_Wastegate:
+		case DC_Wastegate2:
+			return &engineConfiguration->etbWastegatePid;
 		default: return &engineConfiguration->etb;
 	}
 }
@@ -1043,7 +1059,7 @@ void setEwgLuaAdjustment(percent_t pos) {
 		if (auto etb = etbControllers[i]) {
 			assertNotNullVoid(etb);
 			// try to adjust all ETB
-			if (etb->getFunction() == DC_Wastegate) {
+			if (isDcWastegateFunction(etb->getFunction())) {
 				etb->setLuaAdjustment(pos);
 			}
 		}

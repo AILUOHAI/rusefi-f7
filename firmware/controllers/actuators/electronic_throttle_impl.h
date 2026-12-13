@@ -222,8 +222,9 @@ public:
 
 	void autoCalibrateTps(bool reportToTs) override {
 		// Only auto calibrate throttles
-		if (TBase::getFunction() == DC_Throttle1 || TBase::getFunction() == DC_Throttle2 || TBase::getFunction() == DC_Wastegate) {
-			m_isAutocalTs = reportToTs;
+		if (TBase::getFunction() == DC_Throttle1 || TBase::getFunction() == DC_Throttle2 || isDcWastegateFunction(TBase::getFunction())) {
+			// TS has no calibration mode for the second wastegate: always store result directly
+			m_isAutocalTs = reportToTs && TBase::getFunction() != DC_Wastegate2;
 			m_autocalPhase = ACPhase::Start;
 		}
 	}
@@ -292,6 +293,9 @@ public:
 					} else if (myFunction == DC_Wastegate) {
 						engineConfiguration->wastegatePositionClosedVoltage = m_primaryMin;
 						engineConfiguration->wastegatePositionOpenedVoltage = m_primaryMax;
+					} else if (myFunction == DC_Wastegate2) {
+						engineConfiguration->wastegate2PositionClosedVoltage = m_primaryMin;
+						engineConfiguration->wastegate2PositionOpenedVoltage = m_primaryMax;
 					} else {
 						/* TODO */
 					}

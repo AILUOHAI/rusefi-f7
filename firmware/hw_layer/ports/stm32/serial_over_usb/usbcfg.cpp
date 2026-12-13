@@ -43,7 +43,12 @@ SerialUSBDriver SDU1;
 	#define CDC_DATA_IF 2
 #else
 	// Alternate descriptor is smaller, no MSD
-	#define DESCRIPTOR_SIZE 75
+	#if EFI_USB_SINGLE_CDC
+		// plain CDC ACM device: no IAD descriptor (8 bytes), see EFI_USB_SINGLE_CDC
+		#define DESCRIPTOR_SIZE 67
+	#else
+		#define DESCRIPTOR_SIZE 75
+	#endif
 	#define NUM_INTERFACES 2
 
 	// only two interfaces
@@ -51,14 +56,33 @@ SerialUSBDriver SDU1;
 	#define CDC_DATA_IF 1
 #endif
 
+#if EFI_USB_SINGLE_CDC && HAL_USE_USB_MSD
+#error "EFI_USB_SINGLE_CDC requires HAL_USE_USB_MSD=FALSE"
+#endif
+
+/*
+ * EFI_USB_SINGLE_CDC: present the ECU as a single plain CDC device
+ * (bDeviceClass=0x02, no interface association). Some Windows setups with the
+ * ST VCP driver do not open the port of a composite (0xEF/IAD) device.
+ */
+#if EFI_USB_SINGLE_CDC
+	#define VCOM_DEVICE_CLASS     0x02
+	#define VCOM_DEVICE_SUBCLASS  0x00
+	#define VCOM_DEVICE_PROTOCOL  0x00
+#else
+	#define VCOM_DEVICE_CLASS     0xEF
+	#define VCOM_DEVICE_SUBCLASS  0x02
+	#define VCOM_DEVICE_PROTOCOL  0x01
+#endif
+
 /*
  * USB Device Descriptor.
  */
 static const uint8_t vcom_device_descriptor_data[18] = {
   USB_DESC_DEVICE       (0x0110,        /* bcdUSB (1.1).                    */
-                         0xEF,          /* bDeviceClass ( misc ).           */
-                         0x02,          /* bDeviceSubClass.                 */
-                         0x01,          /* bDeviceProtocol.                 */
+                         VCOM_DEVICE_CLASS,    /* bDeviceClass.             */
+                         VCOM_DEVICE_SUBCLASS, /* bDeviceSubClass.          */
+                         VCOM_DEVICE_PROTOCOL, /* bDeviceProtocol.          */
                          0x40,          /* bMaxPacketSize.                  */
                          0x0483,        /* idVendor (ST).                   */
                          0x5740,        /* idProduct.                       */
@@ -107,6 +131,7 @@ static const uint8_t vcom_configuration_descriptor_data[DESCRIPTOR_SIZE] = {
                          0x00),         /* bInterval. 1ms                   */
 #endif // HAL_USE_USB_MSD
   // CDC
+#if !EFI_USB_SINGLE_CDC
   /* IAD Descriptor - describes that EP2+3 belong to CDC */
   USB_DESC_INTERFACE_ASSOCIATION(CDC_INT_IF, /* bFirstInterface.                  */
                                  0x02, /* bInterfaceCount.                  */
@@ -114,6 +139,7 @@ static const uint8_t vcom_configuration_descriptor_data[DESCRIPTOR_SIZE] = {
                                  0x02, /* bFunctionSubClass.  (2)           */
                                  0x01, /* bFunctionProtocol (1)             */
                                  2),   /* iInterface.                       */
+#endif // EFI_USB_SINGLE_CDC
   /* Interface Descriptor.*/
   USB_DESC_INTERFACE    (CDC_INT_IF,    /* bInterfaceNumber.                */
                          0x00,          /* bAlternateSetting.               */

@@ -1,0 +1,217 @@
+pins:
+  - pin: 1
+    function: "12V main relay power"
+    type: 12v
+
+  - pin: 2
+    function: "Ground"
+    type: gnd
+
+  - pin: 3
+    function: "Ground"
+    type: gnd
+
+  - pin: 4
+    function: "Ground"
+    type: gnd
+
+  - pin: 5
+    id: C7
+    class: outputs
+    ts_name: Coil 5
+    function: "Smart coil #5 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 6
+    id: G8
+    class: outputs
+    ts_name: Coil 6
+    function: "Smart coil #6 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 7
+    id: G7
+    class: outputs
+    ts_name: Coil 7
+    function: "Smart coil #7 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 8
+    id: G6
+    class: outputs
+    ts_name: Coil 8
+    function: "Smart coil #8 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 9
+    id: D4
+    class: outputs
+    ts_name: Coil 1
+    function: "Smart coil #1 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 10
+    id: D3
+    class: outputs
+    ts_name: Coil 2
+    function: "Smart coil #2 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 11
+    id: C9
+    class: outputs
+    ts_name: Coil 3
+    function: "Smart coil #3 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 12
+    id: C8
+    class: outputs
+    ts_name: Coil 4
+    function: "Smart coil #4 (5V logic, TC4427)"
+    type: ign
+
+  - pin: 13
+    function: "12V main relay power"
+    type: 12v
+
+  - pin: 14
+    id: MC33810_0_OUT_3
+    class: outputs
+    ts_name: Injector 4
+    function: "Injector #4 (MC33810 U53 OUT3)"
+    type: inj
+
+  - pin: 15
+    id: MC33810_0_OUT_2
+    class: outputs
+    ts_name: Injector 3
+    function: "Injector #3 (MC33810 U53 OUT2)"
+    type: inj
+
+  - pin: 16
+    id: MC33810_0_OUT_0
+    class: outputs
+    ts_name: Injector 1
+    function: "Injector #1 (MC33810 U53 OUT0)"
+    type: inj
+
+  - pin: 17
+    id: MC33810_0_OUT_1
+    class: outputs
+    ts_name: Injector 2
+    function: "Injector #2 (MC33810 U53 OUT1)"
+    type: inj
+
+  - pin: 18
+    id: MC33810_1_OUT_1
+    class: outputs
+    ts_name: Injector 6
+    function: "Injector #6 (MC33810 U32 OUT1)"
+    type: inj
+
+  - pin: 19
+    id: MC33810_1_OUT_3
+    class: outputs
+    ts_name: Injector 8
+    function: "Injector #8 (MC33810 U32 OUT3)"
+    type: inj
+
+  - pin: 20
+    id: MC33810_1_OUT_0
+    class: outputs
+    ts_name: Injector 5
+    function: "Injector #5 (MC33810 U32 OUT0)"
+    type: inj
+
+  - pin: 21
+    id: MC33810_1_OUT_2
+    class: outputs
+    ts_name: Injector 7
+    function: "Injector #7 (MC33810 U32 OUT2)"
+    type: inj
+
+  - pin: 22
+    function: "ETB 1 negative (H-bridge #1, TLE9201 U38)"
+    type: etb
+
+  - pin: 23
+    function: "ETB 1 positive (H-bridge #1, TLE9201 U38)"
+    type: etb
+
+  - pin: 24
+    function: "12V main relay power"
+    type: 12v
+
+  - pin: 25
+    function: "12V main relay power"
+    type: 12v
+
+  - pin: 26
+    id: MC33810_0_GD_2
+    class: outputs
+    ts_name: Dumb coil 3
+    function: "Dumb coil #3 (IGBT, MC33810 U53 GD2)"
+    type: ign
+
+  - pin: 27
+    id: MC33810_0_GD_0
+    class: outputs
+    ts_name: Dumb coil 1
+    function: "Dumb coil #1 (IGBT, MC33810 U53 GD0)"
+    type: ign
+
+  - pin: 28
+    id: MC33810_0_GD_1
+    class: outputs
+    ts_name: Dumb coil 2
+    function: "Dumb coil #2 (IGBT, MC33810 U53 GD1)"
+    type: ign
+
+  - pin: 29
+    id: MC33810_0_GD_3
+    class: outputs
+    ts_name: Dumb coil 4
+    function: "Dumb coil #4 (IGBT, MC33810 U53 GD3)"
+    type: ign
+
+  - pin: 30
+    id: MC33810_1_GD_1
+    class: outputs
+    ts_name: Dumb coil 6
+    function: "Dumb coil #6 (IGBT, MC33810 U32 GD1)"
+    type: ign
+
+  - pin: 31
+    id: MC33810_1_GD_3
+    class: outputs
+    ts_name: Dumb coil 7
+    function: "Dumb coil #7 (IGBT, MC33810 U32 GD3)"
+    type: ign
+
+  - pin: 32
+    id: MC33810_1_GD_2
+    class: outputs
+    ts_name: Dumb coil 8
+    function: "Dumb coil #8 (IGBT, MC33810 U32 GD2)"
+    type: ign
+
+  - pin: 33
+    id: MC33810_1_GD_0
+    class: outputs
+    ts_name: Dumb coil 5
+    function: "Dumb coil #5 (IGBT, MC33810 U32 GD0)"
+    type: ign
+
+  - pin: 34
+    function: "ETB 2 negative (H-bridge #2, TLE9201 U37)"
+    type: etb
+
+  - pin: 35
+    function: "ETB 2 positive (H-bridge #2, TLE9201 U37)"
+    type: etb
+
+info:
+  title: MPI-8
+  name: J4 (35 pin, injectors and coils)
+  cid: j4

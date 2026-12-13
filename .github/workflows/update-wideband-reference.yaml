@@ -2,10 +2,9 @@
 
 name: Update wideband Reference
 
+# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '45 0 * * *'
 
 jobs:
   update-git:

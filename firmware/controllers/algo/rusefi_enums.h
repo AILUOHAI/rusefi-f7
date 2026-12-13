@@ -754,6 +754,9 @@ typedef enum __attribute__ ((__packed__)) {
 	// NOT to be used in dual H-bridge stepper control
 	DC_IdleValve = 3,
 	DC_Wastegate = 4,
+	// second electronic wastegate (twin turbo), follows the same boost target as DC_Wastegate
+	// but has its own position sensor, see wastegate2PositionSensor
+	DC_Wastegate2 = 5,
 } dc_function_e;
 
 typedef enum __attribute__ ((__packed__)) {

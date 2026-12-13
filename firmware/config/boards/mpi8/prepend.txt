@@ -1,0 +1,60 @@
+! MPI-8 board prepend. soft_prepend: the first definition wins, so these override rusefi_config.txt defaults
+
+! three TLE9201 H-bridges: throttle + two electronic wastegates
+#define ETB_COUNT 3
+
+#define LUA_SCRIPT_SIZE 48000
+
+! huge buffer for happier remote TCP/IP connector - see also 'blockingFactorOverride' in console source code
+#define CUSTOM_TS_BUFFER_SIZE 32000
+
+! drivers on board
+#define ts_show_mc33810 true
+#define ts_show_mc33810_cs false
+#define ts_show_output_diag true
+#define ts_show_inj_diag true
+#define ts_show_forced_induction true
+#define ts_show_software_knock true
+#define ts_show_can2 true
+
+! hardware that does not exist on MPI-8
+! no SD card / flash logger, no mass storage over USB
+#define ts_show_sd_card false
+#define ts_show_sd_pins false
+! SPI3 (TLE9201) and SPI5 (MC33810 + TLE9104) are fixed by board code, other SPI ports have no free pins
+#define ts_show_spi false
+#define ts_show_spi1_enable false
+#define ts_show_spi1_pins false
+#define ts_show_spi2_enable false
+#define ts_show_spi2_pins false
+#define ts_show_spi3_enable false
+#define ts_show_spi3_pins false
+#define ts_show_spi4_enable false
+#define ts_show_spi4_pins false
+#define ts_show_spi5_enable false
+#define ts_show_spi5_pins false
+#define ts_show_spi6_enable false
+#define ts_show_spi6_pins false
+! no free pins for extra UARTs
+#define ts_show_auxserial_pins false
+#define ts_show_k_line false
+#define ts_show_tunerstudio_port false
+#define ts_show_egt false
+#define ts_show_sent false
+#define ts_show_tps_sent false
+#define ts_show_can_pins false
+#define ts_show_hardware_simulator false
+#define ts_show_onboard_accelerometer false
+#define ts_show_tcu false
+#define ts_show_vr_threshold_pins false
+#define ts_show_status_leds false
+
+! analog front end is fixed by hardware
+#define ts_show_analog_divider false
+#define ts_show_vbatt false
+#define ts_show_clt_iat_pullup false
+
+! output stages are fixed: TLE9201 pins, coil drivers
+#define ts_show_etb_pins false
+#define ts_show_ignitionPinMode false
+#define ts_show_stepper_hbridge false
