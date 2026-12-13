@@ -1,8 +1,15 @@
-name: Firmware MPI-8
+name: Firmware MPI-8 and MRE
 
 #
-# MPI-8 fork: builds only the MPI-8 board (config/boards/mpi8) and publishes GitHub artifacts.
-# No release, no server upload, no secrets needed.
+# Fork CI: builds only two boards and publishes GitHub artifacts (no release, no server upload, no secrets):
+#   mpi8   - config/boards/mpi8 (STM32F767)
+#   mre_f4 - config/boards/microrusefi, STM32F4 build, also the one to flash on MRE with STM32F427
+#
+# Artifacts per board:
+#   rusefi_bundle_<board>     - full bundle zip: firmware, rusEFI console, TunerStudio ini, drivers
+#   rusefi_<board>.ini        - TunerStudio ini
+#   rusefi_<board>.firmware   - bin/hex/dfu/srec from deliver/ and build/
+#   rusefi_<board>.elf        - elf, map and disassembly for debugging
 #
 
 on:
@@ -14,9 +21,19 @@ jobs:
   build-firmware:
     runs-on: ubuntu-latest
 
+    strategy:
+      # let the other board finish even if one fails
+      fail-fast: false
+      matrix:
+        include:
+          - build-target: mpi8
+            meta-info: config/boards/mpi8/meta-info-mpi8.env
+          - build-target: mre_f4
+            meta-info: config/boards/microrusefi/meta-info-mre_f4.env
+
     env:
-      BOARD_META_PATH: config/boards/mpi8/meta-info-mpi8.env
-      BUILD_TARGET: mpi8
+      BOARD_META_PATH: ${{ matrix.meta-info }}
+      BUILD_TARGET: ${{ matrix.build-target }}
 
     steps:
     - uses: actions/checkout@v6
@@ -40,6 +57,7 @@ jobs:
         echo AUTOMATION_LTS=false >> $GITHUB_ENV
         echo AUTOMATION_REF=${{github.ref_name}} >> $GITHUB_ENV
         echo "WHITE_LABEL=rusefi" >> $GITHUB_ENV
+        echo "BUNDLE_DATE=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
 
     - name: Acquire Arm GNU Toolchain (arm-none-eabi-gcc)
       uses: carlosperate/arm-none-eabi-gcc-action@v1.12.0
@@ -63,12 +81,12 @@ jobs:
       working-directory: ./firmware/
       run: colordiff <generated.patch || true
 
-    - name: Build Windows simulator (checks shared code changes)
+    - name: Build Windows simulator (goes into the full bundle)
       working-directory: ./firmware/
       run: |
         bash bin/compile.sh ${{env.BOARD_META_PATH}} ../simulator/build/rusefi_simulator.exe
 
-    - name: Build Firmware
+    - name: Build Firmware, console and bundles
       working-directory: ./firmware/
       run: |
         bash bin/compile.sh ${{env.BOARD_META_PATH}} build_both_bundles --output-sync=recurse
@@ -87,13 +105,37 @@ jobs:
         source config/boards/common_script_read_meta_env.inc ${{ env.BOARD_META_PATH }}
         echo "INI_DIR=firmware/${META_OUTPUT_ROOT_FOLDER}tunerstudio/generated" >> $GITHUB_ENV
 
+    - name: List outputs
+      run: |
+        ls -la artifacts || true
+        ls -la firmware/deliver || true
+        ls -la ${{ env.INI_DIR }} || true
+
+    - name: Upload bundle (firmware + console + ini)
+      uses: actions/upload-artifact@v7
+      with:
+        name: rusefi_bundle_${{env.BUILD_TARGET}}
+        path: ./artifacts/*.zip
+
     - name: Upload TunerStudio ini
       uses: actions/upload-artifact@v7
       with:
         name: rusefi_${{env.BUILD_TARGET}}.ini
         path: ${{ env.INI_DIR }}/*.ini
 
-    - name: Upload elf artifact
+    - name: Upload firmware binaries
+      uses: actions/upload-artifact@v7
+      with:
+        name: rusefi_${{env.BUILD_TARGET}}.firmware
+        path: |
+          ./firmware/deliver/*.bin
+          ./firmware/deliver/*.dfu
+          ./firmware/deliver/*.srec
+          ./firmware/build/rusefi*.hex
+          ./firmware/build/rusefi*.srec
+        if-no-files-found: warn
+
+    - name: Upload elf
       uses: actions/upload-artifact@v7
       with:
         name: rusefi_${{env.BUILD_TARGET}}.elf
@@ -101,29 +143,3 @@ jobs:
           ./firmware/build/rusefi.elf
           ./firmware/build/rusefi.map
           ./firmware/build/rusefi.txt
-
-    - name: Upload bin artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: rusefi_${{env.BUILD_TARGET}}.bin
-        path: ./firmware/deliver/rusefi*.bin
-
-    - name: Upload hex artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: rusefi_${{env.BUILD_TARGET}}.hex
-        path: ./firmware/build/rusefi*.hex
-        if-no-files-found: ignore
-
-    - name: Upload dfu artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: rusefi_${{env.BUILD_TARGET}}.dfu
-        path: ./firmware/deliver/rusefi*.dfu
-        if-no-files-found: ignore
-
-    - name: Upload bundle artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: rusefi_bundle_${{env.BUILD_TARGET}}.zip
-        path: ./artifacts/rusefi_bundle_*.zip

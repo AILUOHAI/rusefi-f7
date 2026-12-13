@@ -4,7 +4,7 @@
 
 name: Check Interactive Pinouts
 
-# MPI-8 fork: only firmware for MPI-8 and unit tests run automatically, see build-firmware.yaml
+# MPI-8 fork: only firmware for MPI-8 and MRE and unit tests run automatically, see build-firmware-boards.yaml
 on:
   workflow_dispatch:
 
