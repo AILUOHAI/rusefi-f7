@@ -1923,6 +1923,27 @@ end_struct
 
     rotational_idle_s rotationalIdleController;
 
+! Digital oil level sensors: generic Hella PWM (hella_oil_level.cpp) or Hella on BMW engines (bmw_oil_level.cpp)
+! keep in sync with oil_level_sensor_type_e in rusefi_enums.h
+	custom oil_level_sensor_type_e 1 bits, U08, @OFFSET@, [0:1], "None", "Hella PWM", "BMW (Hella)"
+	oil_level_sensor_type_e oilLevelSensorType;Which digital oil level sensor protocol to decode on oilLevelSensorPin
+	brain_input_pin_e oilLevelSensorPin;Digital input for the oil level sensor, needs EXTI capable pin
+
+struct bmw_oil_level_s
+	uint16_t levelMinPulseMs;Interval between TEMP pulses (rise to rise) which corresponds to 'Min level';"ms", 1, 0, 0, 1000, 0
+	uint16_t levelMaxPulseMs;Interval between TEMP pulses (rise to rise) which corresponds to 'Max level';"ms", 1, 0, 0, 1000, 0
+	int16_t levelMinMm;Oil level at 'Min level pulse';"mm", 1, 0, -200, 400, 0
+	int16_t levelMaxMm;Oil level at 'Max level pulse';"mm", 1, 0, -200, 400, 0
+	uint16_t autoscale tempMinPulseMs;TEMP pulse width which corresponds to 'Min temperature';"ms", 0.01, 0, 0, 50, 2
+	uint16_t autoscale tempMaxPulseMs;TEMP pulse width which corresponds to 'Max temperature';"ms", 0.01, 0, 0, 50, 2
+	int16_t tempMinC;Oil temperature at 'Min temp pulse';"deg C", 1, 0, -40, 250, 0
+	int16_t tempMaxC;Oil temperature at 'Max temp pulse';"deg C", 1, 0, -40, 250, 0
+end_struct
+
+	bmw_oil_level_s bmwOilLevel
+
+	bit oilLevelSensorInverted,"Inverted","Normal";Invert oil level sensor signal (BMW sensor only)
+
 ! historically 'unusedOftenChangesDuringFirmwareUpdate' was here - now that's just an anchor reminding where to insert new fields
 
 ! end of engine_configuration_s

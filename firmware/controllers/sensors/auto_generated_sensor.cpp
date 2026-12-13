@@ -147,6 +147,14 @@ case SensorType::MapSlow:
   return "MapSlow";
 case SensorType::MapSlow2:
   return "MapSlow2";
+case SensorType::OilLevel:
+  return "OilLevel";
+case SensorType::OilLevelRawPulse:
+  return "OilLevelRawPulse";
+case SensorType::OilLevelSensorTemperature:
+  return "OilLevelSensorTemperature";
+case SensorType::OilLevelTempRawPulse:
+  return "OilLevelTempRawPulse";
 case SensorType::OilPressure:
   return "OilPressure";
 case SensorType::OilTemperature:

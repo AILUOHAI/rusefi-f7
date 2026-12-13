@@ -60,8 +60,10 @@
 #define EFI_BACKUP_SRAM TRUE
 #endif
 
+// generic Hella PWM oil level sensor, only active when oilLevelSensorType == Hella
+// (the BMW variant, bmw_oil_level.cpp, is always compiled)
 #ifndef EFI_HELLA_OIL
-#define EFI_HELLA_OIL FALSE
+#define EFI_HELLA_OIL TRUE
 #endif
 
 #ifndef EFI_USE_OPENBLT

@@ -108,6 +108,7 @@ static void sensorStartUpOrReconfiguration(bool isFirstTime) {
 	initRangeSensors();
 #endif
 	initFlexSensor(isFirstTime);
+	initOilLevelSensor(isFirstTime);
 }
 
 
@@ -160,6 +161,7 @@ void stopSensors() {
 	deinitFluidPressure();
 	deinitThermistors();
 	deInitFlexSensor();
+	deInitOilLevelSensor();
 	deinitAuxSensors();
 	deInitVehicleSpeedSensor();
 	deinitTurbochargerSpeedSensor();

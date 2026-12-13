@@ -38,8 +38,12 @@ void initTurbochargerSpeedSensor();
 void initAuxSpeedSensors();
 void initInputShaftSpeedSensor();
 void initRangeSensors();
+void initOilLevelSensor(bool isFirstTime);
+// see BmwOilLevelStatus
+uint8_t getOilLevelSensorStatus();
 
 // Sensor reconfiguration
+void deInitOilLevelSensor();
 void deinitVbatt();
 void deinitTps();
 void deinitThermistors();

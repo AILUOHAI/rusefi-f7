@@ -161,6 +161,7 @@ TESTS_SRC_CPP = \
 	tests/sensor/test_sensor_init.cpp \
 	tests/sensor/table_func.cpp \
 	tests/sensor/test_fuel_level_func.cpp \
+	tests/sensor/test_bmw_oil_level.cpp \
 	tests/test_stft.cpp \
 	tests/test_hpfp.cpp \
 	tests/test_hpfp_integrated.cpp \

@@ -97,5 +97,9 @@ public enum SensorType {
 	AuxLinear4,
 	AuxSpeed1,
 	AuxSpeed2,
+	OilLevel,
+	OilLevelSensorTemperature,
+	OilLevelRawPulse,
+	OilLevelTempRawPulse,
 	PlaceholderLast,
 }

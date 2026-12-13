@@ -168,6 +168,12 @@ enum class SensorType : unsigned char {
 
 	// Let's always have all auxiliary sensors at the end - please add specific sensors above auxiliary
 
+	// digital oil level sensors, see oilLevelSensorType (appended here to keep existing sensor indices stable)
+	OilLevel,
+	OilLevelSensorTemperature,
+	OilLevelRawPulse,
+	OilLevelTempRawPulse,
+
 	// Leave me at the end!
 	PlaceholderLast,
 };
