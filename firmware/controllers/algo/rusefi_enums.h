@@ -790,6 +790,15 @@ typedef enum __attribute__ ((__packed__)) {
 	INJ_FordModel = 2,
 } InjectorNonlinearMode;
 
+// IMPORTANT: keep in sync with oil_level_sensor_type_e in rusefi_config.txt
+typedef enum __attribute__ ((__packed__)) {
+	OIL_LEVEL_NONE = 0,
+	// generic Hella PWM sensor, hella_oil_level.cpp
+	OIL_LEVEL_HELLA = 1,
+	// Hella sensor on BMW engines, bmw_oil_level.cpp
+	OIL_LEVEL_BMW = 2,
+} oil_level_sensor_type_e;
+
 typedef enum __attribute__ ((__packed__)) {
     HPFP_CAM_NONE = 0,
     HPFP_CAM_IN1 = 1,

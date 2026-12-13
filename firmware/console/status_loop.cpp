@@ -26,6 +26,7 @@
 
 #include "pch.h"
 #include "status_loop.h"
+#include "init.h"
 #include "electronic_throttle.h"
 
 #if EFI_LOGIC_ANALYZER
@@ -544,6 +545,12 @@ static void updateMiscSensors() {
 	engine->outputChannels.ISSValue = Sensor::getOrZero(SensorType::InputShaftSpeed);
 	engine->outputChannels.auxSpeed1 = Sensor::getOrZero(SensorType::AuxSpeed1);
 	engine->outputChannels.auxSpeed2 = Sensor::getOrZero(SensorType::AuxSpeed2);
+
+	engine->outputChannels.oilLevel = Sensor::getOrZero(SensorType::OilLevel);
+	engine->outputChannels.oilLevelSensorTemp = Sensor::getOrZero(SensorType::OilLevelSensorTemperature);
+	engine->outputChannels.oilLevelRawPulse = Sensor::getOrZero(SensorType::OilLevelRawPulse);
+	engine->outputChannels.oilLevelTempRawPulse = Sensor::getOrZero(SensorType::OilLevelTempRawPulse);
+	engine->outputChannels.oilLevelSensorStatus = getOilLevelSensorStatus();
 
 #if	HAL_USE_ADC
 	engine->outputChannels.internalMcuTemperature = getMCUInternalTemperature();

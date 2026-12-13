@@ -99,6 +99,7 @@ void HellaOilLevelSensor::onEdge(efitick_t nowNt) {
 			} else {
 				float tempC = interpolateClamped(23, -40, 87, 160, lastPulseMs);
 				// setValidValue(tempC, nowNt);
+				UNUSED(tempC);
 			}
 		} else if (m_nextPulse == NextPulse::Level) {
 			// 22ms = Unreliable signal

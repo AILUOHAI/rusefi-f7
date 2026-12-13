@@ -171,6 +171,11 @@ enum class SensorType : unsigned char {
 	// second electronic wastegate position (twin turbo, see DC_Wastegate2)
 	// kept at the very end so that existing sensor indexes do not move
 	WastegatePosition2,
+	// digital oil level sensors, see oilLevelSensorType (appended here to keep existing sensor indices stable)
+	OilLevel,
+	OilLevelSensorTemperature,
+	OilLevelRawPulse,
+	OilLevelTempRawPulse,
 
 	// Leave me at the end!
 	PlaceholderLast,
