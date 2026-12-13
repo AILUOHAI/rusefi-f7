@@ -469,8 +469,9 @@ float mapFast
   ! lowSideChipState: 0 not configured, 1 waiting for init, 2 ready, 3 failed
   uint8_t[2 iterate] lowSideChipState;Low side driver chip state;"", 1, 0, 0, 255, 0
 	int16_t autoscale oilLevel;Oil level;"mm", 0.1, 0, 0, 0, 1
-	int16_t autoscale oilLevelSensorTemp;Oil level sensor: temperature;"deg C",{1/@@PACK_MULT_TEMPERATURE@@}, 0, 0, 0, 1
-	uint16_t autoscale oilLevelRawPulse;Oil level sensor: raw level interval;"ms", 0.1, 0, 0, 0, 1
-	uint16_t autoscale oilLevelTempRawPulse;Oil level sensor: raw temp pulse;"ms", 0.01, 0, 0, 0, 2
-	uint8_t oilLevelSensorStatus;Oil level sensor: status 0=no signal 1=OK 2=low oil 3=signal error;"", 1, 0, 0, 3, 0
+	int16_t autoscale oilLevelSensorTemp;Oil level sensor temp;"deg C",{1/@@PACK_MULT_TEMPERATURE@@}, 0, 0, 0, 1
+	uint16_t autoscale oilLevelRawPulse;Oil level raw interval;"ms", 0.1, 0, 0, 0, 1
+	uint16_t autoscale oilLevelTempRawPulse;Oil level raw temp pulse;"ms", 0.01, 0, 0, 0, 2
+	! oilLevelSensorStatus: 0 no signal, 1 OK, 2 low oil, 3 signal error
+	uint8_t oilLevelSensorStatus;Oil level sensor status;"", 1, 0, 0, 3, 0
 end_struct
