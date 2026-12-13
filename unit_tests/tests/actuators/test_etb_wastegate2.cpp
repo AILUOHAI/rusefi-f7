@@ -35,7 +35,9 @@ TEST(etbWastegate2, enumNames) {
 	EXPECT_STREQ("DC_Wastegate2", getDc_function_e(DC_Wastegate2));
 	EXPECT_STREQ("WastegatePosition2", getSensorType(SensorType::WastegatePosition2));
 	// new sensor must not shift existing indexes, Lua scripts depend on them
-	EXPECT_EQ((int)SensorType::WastegatePosition2 + 1, (int)SensorType::PlaceholderLast);
+	// (it was appended right after the last pre-existing sensor; oil level sensors were appended after it)
+	EXPECT_EQ((int)SensorType::AuxSpeed2 + 1, (int)SensorType::WastegatePosition2);
+	EXPECT_EQ((int)SensorType::WastegatePosition2 + 1, (int)SensorType::OilLevel);
 }
 
 TEST(etbWastegate2, initializationUsesWastegatePid) {
